@@ -6,6 +6,7 @@ import { ArrowDown, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { HoverButton } from "@/components/ui/hover-button";
+import { firmConfig, palette } from "@/config";
 
 const supportList = [
   "Live guidance for detained or urgent matters",
@@ -45,7 +46,10 @@ export function ContactHero() {
             >
               {supportList.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-foreground text-lg font-bold">
-                  <span className="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#113167]/85 text-white">
+                  <span
+                    className="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full text-white"
+                    style={{ backgroundColor: `${palette.primary}dd` }}
+                  >
                     <Check className="h-4 w-4" strokeWidth={3} />
                   </span>
                   <span>{item}</span>
@@ -61,9 +65,9 @@ export function ContactHero() {
               className="flex flex-col sm:flex-row gap-4"
             >
               <HoverButton
-                onClick={() => (window.location.href = "tel:7182616870")}
-                glowColor="#6ae8ff"
-                backgroundColor="#1f3a68"
+                onClick={() => (window.location.href = `tel:${firmConfig.phone}`)}
+                glowColor={palette.accentLight}
+                backgroundColor={palette.primary}
                 textColor="#ffffff"
                 hoverTextColor="#e0f2ff"
                 className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_16px_32px_rgba(31,58,104,0.35)] font-bold tracking-[0.08em]"
@@ -71,7 +75,7 @@ export function ContactHero() {
                 <span className="flex items-center gap-3 text-2xl">
                   <Image
                     src="/phone-icon.png"
-                    alt="Call Makabi Law"
+                    alt={`Call ${firmConfig.name}`}
                     width={40}
                     height={40}
                     className="w-10 h-10"
@@ -81,7 +85,7 @@ export function ContactHero() {
               </HoverButton>
               <HoverButton
                 onClick={() => router.push("/practice-areas")}
-                glowColor="#bed4ff"
+                glowColor={palette.accentLight}
                 backgroundColor="#ffffff"
                 textColor="#1f2937"
                 hoverTextColor="#0f172a"
@@ -94,11 +98,20 @@ export function ContactHero() {
       </div>
       </div>
       <div className="absolute bottom-[-26px] left-1/2 -translate-x-1/2 z-20">
-        <div className="group inline-flex items-center gap-4 rounded-full border border-[#027f7d]/30 bg-white px-6 py-3 shadow-[0_16px_36px_rgba(17,49,103,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(2,127,125,0.3)]">
-          <span className="text-sm font-semibold tracking-[0.24em] text-[#0f3c80] uppercase whitespace-nowrap transition-colors duration-300 group-hover:text-[#045a59]">
+        <div
+          className="group inline-flex items-center gap-4 rounded-full border bg-white px-6 py-3 shadow-[0_16px_36px_rgba(17,49,103,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(2,127,125,0.3)]"
+          style={{ borderColor: `${palette.accent}4d` }}
+        >
+          <span
+            className="text-sm font-semibold tracking-[0.24em] uppercase whitespace-nowrap transition-colors duration-300"
+            style={{ color: palette.primary }}
+          >
             Send a Message Below!
           </span>
-          <ArrowDown className="h-6 w-6 text-[#0f3c80] transition-colors duration-300 group-hover:text-[#045a59]" />
+          <ArrowDown
+            className="h-6 w-6 transition-colors duration-300"
+            style={{ color: palette.primary }}
+          />
         </div>
       </div>
     </section>

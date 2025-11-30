@@ -8,6 +8,7 @@ import { type ReactNode } from "react";
 import { HoverButton } from "@/components/ui/hover-button";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { cn } from "@/lib/utils";
+import { firmConfig, palette } from "@/config";
 
 type ServiceHeroProps = {
   title: string;
@@ -47,9 +48,9 @@ export function ServiceHero({ title, subtitle, description }: ServiceHeroProps) 
               </p>
               <div className="flex flex-col sm:flex-row gap-4" style={{ marginTop: "4rem" }}>
                 <HoverButton
-                  onClick={() => (window.location.href = "tel:7182616870")}
-                  glowColor="#6ae8ff"
-                  backgroundColor="#1f3a68"
+                  onClick={() => (window.location.href = `tel:${firmConfig.phone}`)}
+                  glowColor={palette.accentLight}
+                  backgroundColor={palette.primary}
                   textColor="#ffffff"
                   hoverTextColor="#e0f2ff"
                   className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_16px_32px_rgba(31,58,104,0.35)] font-bold tracking-[0.08em]"
@@ -57,7 +58,7 @@ export function ServiceHero({ title, subtitle, description }: ServiceHeroProps) 
                   <span className="flex items-center gap-3 text-2xl">
                     <Image
                       src="/phone-icon.png"
-                      alt="Call Makabi Law"
+                      alt={`Call ${firmConfig.name}`}
                       width={40}
                       height={40}
                       className="w-10 h-10"
@@ -67,7 +68,7 @@ export function ServiceHero({ title, subtitle, description }: ServiceHeroProps) 
                 </HoverButton>
                 <HoverButton
                   onClick={handleScrollToForm}
-                  glowColor="#bed4ff"
+                  glowColor={palette.accentLight}
                   backgroundColor="#ffffff"
                   textColor="#1f2937"
                   hoverTextColor="#0f172a"
@@ -176,7 +177,7 @@ export function ServiceOverviewSplit({
             className={cn("space-y-8", contentWidthClassName, reverse ? "lg:order-2" : "")}
           >
             {eyebrow && (
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#027f7d]">{eyebrow}</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.28em]" style={{ color: palette.accent }}>{eyebrow}</p>
             )}
             <h2
               className={cn(
@@ -222,10 +223,10 @@ type KeyStatisticHighlightProps = {
 
 export function KeyStatisticHighlight({ icon, label, description, source, accent = "mint" }: KeyStatisticHighlightProps) {
   const accentClasses = {
-    mint: "border-[#1f3a68]/15 bg-gradient-to-br from-white via-white to-[#dff1ea]/80",
-    navy: "border-[#1f3a68]/20 bg-gradient-to-br from-white via-white to-[#dff1ea]/80",
+    mint: `border-[${palette.primary}]/15 bg-gradient-to-br from-white via-white to-[#dff1ea]/80`,
+    navy: `border-[${palette.primary}]/20 bg-gradient-to-br from-white via-white to-[#dff1ea]/80`,
     gold: "border-[#b45309]/20 bg-gradient-to-br from-white via-white to-[#dff1ea]/80",
-    slate: "border-[#1f3a68]/15 bg-gradient-to-br from-white via-white to-[#dff1ea]/80",
+    slate: `border-[${palette.primary}]/15 bg-gradient-to-br from-white via-white to-[#dff1ea]/80`,
   } as const;
 
   return (
@@ -239,16 +240,32 @@ export function KeyStatisticHighlight({ icon, label, description, source, accent
         >
           <div
             className={cn(
-              "absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1f3a68]/35 via-[#6ae8ff]/40 to-[#1f3a68]/35",
+              "absolute inset-x-0 top-0 h-1 bg-gradient-to-r",
               accent === "gold" && "from-[#b45309]/35 via-[#fbbf24]/40 to-[#b45309]/35",
               accent === "slate" && "from-[#334155]/25 via-[#94a3b8]/35 to-[#334155]/25",
             )}
+            style={
+              accent !== "gold" && accent !== "slate"
+                ? {
+                    backgroundImage: `linear-gradient(to right, ${palette.primary}59, ${palette.accentLight}66, ${palette.primary}59)`,
+                  }
+                : {}
+            }
           />
           <div className="relative p-10 sm:p-12 lg:p-14 flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col gap-5 max-w-3xl">
-              <div className="flex items-center gap-3 text-[#027f7d]">
-                {icon && <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/80 shadow-inner shadow-white/50 text-[#1f3a68]">{icon}</span>}
-                <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[#1f3a68]/80">Key Statistic</p>
+              <div className="flex items-center gap-3" style={{ color: palette.accent }}>
+                {icon && (
+                  <span
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/80 shadow-inner shadow-white/50"
+                    style={{ color: palette.primary }}
+                  >
+                    {icon}
+                  </span>
+                )}
+                <p className="text-sm font-semibold uppercase tracking-[0.32em]" style={{ color: `${palette.primary}cc` }}>
+                  Key Statistic
+                </p>
               </div>
               <h3 className="text-2xl sm:text-3xl font-heading font-semibold text-foreground leading-snug text-balance">
                 {label}
@@ -259,16 +276,27 @@ export function KeyStatisticHighlight({ icon, label, description, source, accent
                   href={source.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-sm font-semibold text-[#1f3a68] hover:text-[#0f244d] transition-colors underline-offset-4 hover:underline"
+                  className="inline-flex items-center text-sm font-semibold transition-colors underline-offset-4 hover:underline"
+                  style={{ color: palette.primary }}
                 >
                   View Source: {source.text}
                 </Link>
               )}
             </div>
             <div className="rounded-2xl border border-white/60 bg-white/80 px-6 py-6 text-[#0f244d]/85 shadow-[0_16px_35px_rgba(15,23,42,0.12)] max-w-sm">
-              <p className="text-base font-semibold uppercase tracking-[0.3em] text-[#1f3a68]">Need immediate help?</p>
+              <p className="text-base font-semibold uppercase tracking-[0.3em]" style={{ color: palette.primary }}>
+                Need immediate help?
+              </p>
               <p className="mt-3 text-[1.18rem] leading-relaxed">
-                Call <a href="tel:7182616870" className="font-semibold text-[#027f7d] hover:text-[#015f5d]">718-261-6870</a> or send us a message — our attorneys are ready to guide you.
+                Call{" "}
+                <a
+                  href={`tel:${firmConfig.phone}`}
+                  className="font-semibold transition-colors"
+                  style={{ color: palette.accent }}
+                >
+                  {firmConfig.phoneFormatted}
+                </a>{" "}
+                or send us a message — our attorneys are ready to guide you.
               </p>
             </div>
           </div>
@@ -290,7 +318,9 @@ export function ServiceLegalSection({ title, intro, items, background = "white" 
     <section className={cn("py-24", background === "muted" ? "bg-[#f5f6f7]" : "bg-white")}>
       <div className="container mx-auto px-5 sm:px-10 lg:px-20">
         <div className="max-w-4xl space-y-6 text-center mx-auto">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-[#1f3a68]">Legal Strategy Support</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.28em]" style={{ color: palette.primary }}>
+            Legal Strategy Support
+          </p>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground leading-tight text-balance">{title}</h2>
           <p className="text-lg sm:text-xl text-foreground/75 leading-relaxed text-balance">{intro}</p>
         </div>
@@ -299,9 +329,12 @@ export function ServiceLegalSection({ title, intro, items, background = "white" 
           {items.map((item) => (
             <div
               key={item.title}
-              className="h-full rounded-[32px] border border-[#1f3a68]/15 bg-white/95 shadow-[0_24px_55px_rgba(15,23,42,0.1)] backdrop-blur-sm px-10 py-10 text-left"
+              className="h-full rounded-[32px] border bg-white/95 shadow-[0_24px_55px_rgba(15,23,42,0.1)] backdrop-blur-sm px-10 py-10 text-left"
+              style={{ borderColor: `${palette.primary}26` }}
             >
-              <h3 className="text-2xl font-semibold text-[#1f3a68] leading-snug">{item.title}</h3>
+              <h3 className="text-2xl font-semibold leading-snug" style={{ color: palette.primary }}>
+                {item.title}
+              </h3>
               <p className="mt-4 text-base sm:text-lg text-foreground/75 leading-relaxed">{item.description}</p>
             </div>
           ))}
@@ -340,7 +373,10 @@ export function ServiceFinalCta({
         }}
       />
       <div className="relative z-10 container mx-auto px-5 sm:px-10 lg:px-20">
-        <div className="rounded-[32px] border border-[#1f3a68]/15 bg-gradient-to-br from-[#f3fbf7] via-white to-[#dff1ea]/80 shadow-[0_28px_60px_rgba(15,23,42,0.14)] px-10 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div
+          className="rounded-[32px] border bg-gradient-to-br from-[#f3fbf7] via-white to-[#dff1ea]/80 shadow-[0_28px_60px_rgba(15,23,42,0.14)] px-10 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-8"
+          style={{ borderColor: `${palette.primary}26` }}
+        >
           <div className="space-y-3 flex-1">
             <h3 className="text-[2.05rem] md:text-[2.25rem] font-heading font-semibold text-foreground leading-tight">{heading}</h3>
             <p className="text-[1.18rem] text-foreground/80 max-w-2xl">{subheading}</p>
@@ -356,8 +392,8 @@ export function ServiceFinalCta({
                   window.location.href = "/contact";
                 }
               }}
-              glowColor="#6ae8ff"
-              backgroundColor="#1f3a68"
+              glowColor={palette.accentLight}
+              backgroundColor={palette.primary}
               textColor="#ffffff"
               hoverTextColor="#e0f2ff"
               className="w-full sm:w-auto px-7 py-4 rounded-lg shadow-[0_16px_32px_rgba(31,58,104,0.35)] font-bold tracking-[0.08em]"
@@ -365,7 +401,7 @@ export function ServiceFinalCta({
               <span className="flex items-center gap-3 text-xl whitespace-nowrap">
                 <Image
                   src="/phone-icon.png"
-                  alt="Call Makabi Law"
+                  alt={`Call ${firmConfig.name}`}
                   width={40}
                   height={40}
                   className="w-9 h-9"
@@ -382,7 +418,7 @@ export function ServiceFinalCta({
                   window.location.href = "/contact";
                 }
               }}
-              glowColor="#bed4ff"
+              glowColor={palette.accentLight}
               backgroundColor="#ffffff"
               textColor="#1f2937"
               hoverTextColor="#0f172a"

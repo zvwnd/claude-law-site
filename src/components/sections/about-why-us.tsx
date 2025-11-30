@@ -4,27 +4,9 @@ import NextImage from "next/image";
 import { ShieldCheck, Users2, FileCheck2 } from "lucide-react";
 
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { firmConfig, palette } from "@/config";
 
-const highlights = [
-  {
-    title: "Decades Of Focused Experience",
-    description:
-      "Led by Attorney Perham Makabi, our team has spent more than 20 years litigating immigration matters in New York courts and agencies.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Full-Service, Bilingual Support",
-    description:
-      "From emergency bond hearings to business visas, we handle every case in-house while communicating in the languages our clients speak at home.",
-    icon: Users2,
-  },
-  {
-    title: "Meticulous Case Preparation",
-    description:
-      "We gather documentation, craft compelling narratives, and appear as many times as needed to ensure judges hear the full strength of your story.",
-    icon: FileCheck2,
-  },
-];
+const iconMap = [ShieldCheck, Users2, FileCheck2];
 
 const aboutImages = [
   { src: "/about us - team 2.jpg", alt: "Makabi team collaborating" },
@@ -56,16 +38,17 @@ export function AboutWhyUs() {
       <div className="relative z-10 container mx-auto px-4 sm:px-12 lg:px-24 xl:px-28 max-w-[2000px]">
         <div className="text-center max-w-[86rem] mx-auto space-y-6">
           <h2 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-heading font-bold text-foreground leading-tight text-balance">
-            Why Choose Us?
+            {firmConfig.about.whyChooseUs.title}
           </h2>
           <p className="text-xl sm:text-[1.5rem] text-foreground/80 leading-relaxed text-center">
-            <span className="whitespace-nowrap">Clients choose Makabi Law because we combine courtroom precision with personal understanding.</span>{" "}
-            <span className="whitespace-nowrap">We stay close, communicate clearly, and chart a path that protects the people and goals that matter most to you.</span>
+            {firmConfig.about.whyChooseUs.description}
           </p>
         </div>
 
         <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {highlights.map(({ title, description, icon: Icon }, index) => (
+          {firmConfig.about.whyChooseUs.highlights.map(({ title, description }, index) => {
+            const Icon = iconMap[index % iconMap.length];
+            return (
             <div
               key={title}
               className="relative overflow-hidden rounded-[30px] border border-[#a1c7b6]/35 bg-gradient-to-br from-white/94 via-white to-[#f2faf7] shadow-[0_32px_70px_rgba(2,127,125,0.16)] px-10 py-12 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1"
@@ -85,7 +68,8 @@ export function AboutWhyUs() {
               <h3 className="text-2xl font-semibold text-foreground text-center md:text-left mb-4">{title}</h3>
               <p className="text-xl text-foreground/70 leading-relaxed text-center md:text-left">{description}</p>
             </div>
-          ))}
+          );
+          })}
         </div>
 
         <div className="mt-16 relative overflow-hidden py-2">

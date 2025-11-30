@@ -3,6 +3,7 @@
 import { HoverButton } from "@/components/ui/hover-button";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
+import { firmConfig, palette } from "@/config";
 
 export function Hero() {
   const router = useRouter();
@@ -18,31 +19,31 @@ export function Hero() {
               className="space-y-10"
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground font-heading leading-tight">
-                Guiding you through every step of your immigration journey with experienced legal representation you can trust.
+                {firmConfig.hero.headline}
               </h1>
               <p className="text-xl text-black max-w-[60rem] font-bold">
-                Compassionate advocates with decades of experience, proudly helping New York City&apos;s immigrant community navigate the path to residency, citizenship, and opportunity.
+                {firmConfig.hero.subheadline}
               </p>
               <div className="flex flex-col sm:flex-row gap-4" style={{ marginTop: '4rem' }}>
                 <HoverButton
                   onClick={() => router.push("/contact")}
-                  glowColor="#6ae8ff"
-                  backgroundColor="#1f3a68"
+                  glowColor={palette.accentLight}
+                  backgroundColor={palette.primary}
                   textColor="#ffffff"
-                  hoverTextColor="#e0f2ff"
-                  className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_16px_32px_rgba(31,58,104,0.35)] font-bold tracking-[0.08em]"
+                  hoverTextColor={palette.primarySoft}
+                  className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_16px_32px_rgba(11,36,71,0.35)] font-bold tracking-[0.08em]"
                 >
-                  Click to Schedule a Consultation
+                  {firmConfig.hero.ctaPrimary}
                 </HoverButton>
                 <HoverButton
-                  onClick={() => router.push("/practice-areas")}
-                  glowColor="#bed4ff"
+                  onClick={() => router.push("/services")}
+                  glowColor={palette.primarySoft}
                   backgroundColor="#ffffff"
-                  textColor="#1f2937"
-                  hoverTextColor="#0f172a"
+                  textColor={palette.textMain}
+                  hoverTextColor={palette.primary}
                   className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_14px_28px_rgba(15,23,42,0.15)] font-bold tracking-[0.08em] border border-slate-200"
                 >
-                  Click to See Our Practice Areas
+                  {firmConfig.hero.ctaSecondary}
                 </HoverButton>
               </div>
             </motion.div>
@@ -52,4 +53,3 @@ export function Hero() {
     </section>
   );
 }
-

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { firmConfig } from "@/config";
 
 import { AboutHero } from "@/components/sections/about-hero";
 import { AboutOverview } from "@/components/sections/about-overview";
@@ -9,16 +10,11 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { AboutWhyUs } from "@/components/sections/about-why-us";
 
 export const metadata: Metadata = {
-  title: "About Us | Law Office of Perham Makabi",
-  description:
-    "Discover the story and team behind the Law Office of Perham Makabi. Learn how our immigration attorneys serve families and businesses across Queens, Nassau, and New York City.",
+  title: `About Us | ${firmConfig.name}`,
+  description: `Discover the story and team behind ${firmConfig.name}. ${firmConfig.description}`,
 };
 
-const statsData = [
-  { value: "25+", label: "Years of Experience" },
-  { value: "20,000+", label: "Clients Served" },
-  { value: "4,000+", label: "Families Kept Together" },
-];
+const statsData = firmConfig.stats;
 
 export default function AboutPage() {
   return (

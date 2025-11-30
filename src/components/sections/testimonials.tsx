@@ -4,134 +4,18 @@ import { TestimonialsColumn, type TestimonialItem } from "@/components/ui/testim
 import { Star, StarHalf } from "lucide-react";
 import Image from "next/image";
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { firmConfig, palette } from "@/config";
 
-const testimonialsData: TestimonialItem[] = [
-  {
-    name: "Magaly Fajardo",
-    text:
-      "The best lawyer who has been in my entire process. Without a doubt, I would choose him again a million times for myself and my entire family.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Glenda Cruz",
-    text:
-      "Mr. Makabi helped our entire family with immigration papers. Extraordinary professionalism—my husband obtained his residence in just five months!",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Deysi Romero",
-    text:
-      "He took my case and made sure I received my resident card. I’m grateful to him and his team for their support—trustworthy people and great human beings.",
-    image: "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Nancy Bernal",
-    text:
-      "I’ve known Mr. Makabi for a long time. Our cases were difficult but he resolved them with no problem. I’m so grateful he helped us get our residence.",
-    image: "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Valerie Casas",
-    text:
-      "Mr. Makabi and his paralegals are an awesome team—knowledgeable, caring, and incredibly responsive. I’m extremely satisfied with the outcome of my case.",
-    image: "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Francisco Sánchez",
-    text:
-      "After having no hope, Mr. Makabi helped me with his experience and everything was a success. An excellent lawyer—very professional and the best in his profession.",
-    image: "https://images.unsplash.com/photo-1524635962361-d7f8ae9c79b1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Robert Tamajnik",
-    text: "Very honest and trustworthy. Helped my family navigate a difficult situation successfully.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Nurun Nabi",
-    text: "Best lawyer in the USA. I have known him for almost 10 years and he makes the impossible become possible.",
-    image: "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Deisy Fernandez",
-    text:
-      "Highly recommend Attorney Perham Makabi. He’s honest, knowledgeable, and patient—our family can now move forward thanks to his work.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Oscar Amaya",
-    text: "Great law office. Highly recommend—have taken many of my family members here and they are very affordable!",
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Magdalena Victoria",
-    text: "Excellent service—especially Abigail. You are professionals and I recommend this office without hesitation.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Jessica Aguilar",
-    text:
-      "Five stars hands down. Best lawyer I have ever encountered; he and his staff give your case the attention it requires.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Gisela Araniva",
-    text: "Great lawyer! Completed our case successfully—many thanks to his office for guiding us through the process.",
-    image: "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Enoc Chicas",
-    text: "A rarity among lawyers—honest, kind, fair, and above all, a man of integrity. May Hashem bless his life.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "William Carchi",
-    text: "He is a very good person and does a great job. Thank you very much, Mr. Makabi.",
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Alejandro Carrasco Madrid",
-    text: "Best lawyer in the USA. I have known him for almost nine years and he makes the impossible possible.",
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Tzirl Stauber",
-    text: "The best attorney I ever got.",
-    image: "https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-  {
-    name: "Saifur Rahman",
-    text: "He is the best lawyer in this country.",
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=400&auto=format&fit=crop",
-    role: "Google Review",
-  },
-];
+const testimonialsData: TestimonialItem[] = firmConfig.testimonials;
 
-const firstColumn = testimonialsData.slice(0, 5);
-const secondColumn = testimonialsData.slice(5, 10);
-const thirdColumn = testimonialsData.slice(10, 15);
-const fourthColumn = testimonialsData.slice(15, 18);
+const firstColumn = testimonialsData.slice(0, Math.ceil(testimonialsData.length / 4));
+const secondColumn = testimonialsData.slice(Math.ceil(testimonialsData.length / 4), Math.ceil(testimonialsData.length / 2));
+const thirdColumn = testimonialsData.slice(Math.ceil(testimonialsData.length / 2), Math.ceil(testimonialsData.length * 3 / 4));
+const fourthColumn = testimonialsData.slice(Math.ceil(testimonialsData.length * 3 / 4));
 
 export function Testimonials({ variant }: { variant?: "default" | "muted" }) {
-  const rating = 4.5;
-  const reviewCount = 108;
+  const rating = firmConfig.reviews.rating;
+  const reviewCount = firmConfig.reviews.count;
 
   const overlayGradient =
     variant === "muted"
@@ -169,7 +53,7 @@ export function Testimonials({ variant }: { variant?: "default" | "muted" }) {
                 Trusted by 4,000+ Immigrant Families Across New York
               </h2>
               <p className="text-muted-foreground text-[clamp(1rem,3vw,1.25rem)]">
-                Real experiences from clients who turned to The Law Office of Perham Makabi for guidance when it mattered most.
+                Real experiences from clients who turned to {firmConfig.name} for guidance when it mattered most.
               </p>
             </div>
 
@@ -187,7 +71,7 @@ export function Testimonials({ variant }: { variant?: "default" | "muted" }) {
                   <p className="text-4xl font-bold text-foreground">{rating.toFixed(1)}/5.0</p>
                 </div>
                 <p className="text-base text-foreground/80">
-                  <span className="font-semibold text-foreground">{reviewCount} verified reviews</span> from families and businesses across Queens, Nassau, and NYC.
+                  <span className="font-semibold text-foreground">{reviewCount} verified {firmConfig.reviews.source}</span> from families and businesses served by our firm.
                 </p>
               </div>
             </div>

@@ -4,13 +4,10 @@ import { PracticeAreas } from "@/components/sections/practice-areas";
 import { Testimonials } from "@/components/sections/testimonials";
 import { AboutUs } from "@/components/sections/about-us";
 import { CtaBand } from "@/components/sections/cta-band";
+import { firmConfig } from "@/config";
 
 export default function Home() {
-  const statsData = [
-    { value: "25+", label: "Years of Experience" },
-    { value: "20,000+", label: "Clients Served" },
-    { value: "4,000+", label: "Families Kept Together" },
-  ];
+  const statsData = firmConfig.stats;
 
   return (
     <>

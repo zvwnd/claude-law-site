@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
+import { firmConfig } from "@/config";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -34,10 +35,10 @@ export function Header() {
 
   const servicesItems = [
     { label: "Overview of Services", href: "/services" },
-    { label: "Deportation Defense", href: "/services/deportation-defense" },
-    { label: "U.S. Citizenship", href: "/services/citizenship" },
-    { label: "Permanent Residency (U.S. Green Card)", href: "/services/green-card" },
-    { label: "Business Immigration", href: "/services/business-immigration" },
+    ...firmConfig.practiceAreas.map((area) => ({
+      label: area.name,
+      href: `/services/${area.slug}`,
+    })),
   ];
 
   return (
@@ -58,10 +59,10 @@ export function Header() {
             style={{ top: "8px" }}
           >
             <Image
-              src="/logo.png"
-              alt="The Law Office of Perham Makabi"
-              width={450}
-              height={140}
+              src={firmConfig.logo.main}
+              alt={firmConfig.logo.alt}
+              width={firmConfig.logo.width}
+              height={firmConfig.logo.height}
               className="h-36 w-auto"
               priority
             />
@@ -74,7 +75,7 @@ export function Header() {
           >
             <div className="inline-flex flex-col items-stretch">
               <Button asChild className="text-3xl font-bold px-5 py-4 h-auto whitespace-nowrap">
-                <Link href="tel:718-261-6870" className="flex items-center justify-center gap-3 font-bold">
+                <Link href={`tel:${firmConfig.phone}`} className="flex items-center justify-center gap-3 font-bold">
                   <Image
                     src="/phone-icon.png"
                     alt="Phone"
@@ -82,12 +83,16 @@ export function Header() {
                     height={48}
                     className="w-12 h-12"
                   />
-                  <span>718-261-6870</span>
+                  <span>{firmConfig.phoneFormatted}</span>
                 </Link>
               </Button>
               <div className="text-foreground mt-1 leading-tight px-3 text-center">
-                <div className="whitespace-nowrap text-xs font-bold" style={{ fontSize: '0.95rem', letterSpacing: '0.16em', fontWeight: 700 }}>80-15 Lefferts Blvd, Suite 1R</div>
-                <div className="whitespace-nowrap text-xs font-bold mt-0.5" style={{ fontSize: '0.95rem', letterSpacing: '0.16em', fontWeight: 700 }}>Kew Gardens, NY 11415</div>
+                <div className="whitespace-nowrap text-xs font-bold" style={{ fontSize: '0.95rem', letterSpacing: '0.16em', fontWeight: 700 }}>
+                  {firmConfig.address.street}{firmConfig.address.suite ? `, ${firmConfig.address.suite}` : ''}
+                </div>
+                <div className="whitespace-nowrap text-xs font-bold mt-0.5" style={{ fontSize: '0.95rem', letterSpacing: '0.16em', fontWeight: 700 }}>
+                  {firmConfig.address.city}, {firmConfig.address.state} {firmConfig.address.zip}
+                </div>
               </div>
             </div>
 
@@ -287,8 +292,8 @@ export function Header() {
               </Link>
 
               <Button asChild className="mt-4">
-                <Link href="tel:718-261-6870" onClick={() => setIsMenuOpen(false)}>
-                  718-261-6870
+                <Link href={`tel:${firmConfig.phone}`} onClick={() => setIsMenuOpen(false)}>
+                  {firmConfig.phoneFormatted}
                 </Link>
               </Button>
             </nav>

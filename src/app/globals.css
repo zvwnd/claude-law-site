@@ -45,41 +45,44 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* NEW COLOR PALETTE - Updated to match config/palette.ts */
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;
   --font-heading: "Merriweather", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  --background: #FFFFFF;
-  --foreground: #1B1B1B;
+
+  /* Updated color palette */
+  --background: #F7F5F1;
+  --foreground: #111827;
   --card: #FFFFFF;
-  --card-foreground: #1B1B1B;
+  --card-foreground: #111827;
   --popover: #FFFFFF;
-  --popover-foreground: #1B1B1B;
-  --primary: #113167;
+  --popover-foreground: #111827;
+  --primary: #0B2447;
   --primary-foreground: #FFFFFF;
-  --secondary: #F5F6F7;
-  --secondary-foreground: #1B1B1B;
-  --muted: #F5F6F7;
+  --secondary: #C48A5A;
+  --secondary-foreground: #FFFFFF;
+  --muted: #EAE6E0;
   --muted-foreground: #6B7280;
-  --accent: #02807E;
-  --accent-foreground: #FFFFFF;
+  --accent: #E1C16E;
+  --accent-foreground: #1F2937;
   --destructive: #DC2626;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #02807E;
-  --chart-1: #113167;
-  --chart-2: #02807E;
-  --chart-3: #F5F6F7;
+  --border: #D4CFC7;
+  --input: #D4CFC7;
+  --ring: #E1C16E;
+  --chart-1: #0B2447;
+  --chart-2: #C48A5A;
+  --chart-3: #E1C16E;
   --chart-4: #6B7280;
-  --chart-5: #1B1B1B;
+  --chart-5: #111827;
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #1B1B1B;
-  --sidebar-primary: #113167;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #0B2447;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F5F6F7;
-  --sidebar-accent-foreground: #1B1B1B;
-  --sidebar-border: #E5E7EB;
-  --sidebar-ring: #02807E;
+  --sidebar-accent: #EAE6E0;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #D4CFC7;
+  --sidebar-ring: #E1C16E;
 }
 
 .dark {
@@ -127,30 +130,30 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
-  
-  /* Custom Scrollbar Styling */
+
+  /* Custom Scrollbar Styling - Updated with new accent color */
   ::-webkit-scrollbar {
     width: 12px;
   }
-  
+
   ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #F7F5F1;
   }
-  
+
   ::-webkit-scrollbar-thumb {
-    background: #a1c7b6;
+    background: #C48A5A;
     border-radius: 6px;
-    border: 2px solid #f1f1f1;
+    border: 2px solid #F7F5F1;
   }
-  
+
   ::-webkit-scrollbar-thumb:hover {
-    background: #8db5a3;
+    background: #A0704A;
   }
-  
+
   /* Firefox scrollbar styling */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #a1c7b6 #f1f1f1;
+    scrollbar-color: #C48A5A #F7F5F1;
   }
 }
 
@@ -162,24 +165,24 @@
     font-family: var(--font-body);
   }
   .bg-subtle-lines {
-    background-color: #ffffff;
-    background-image: 
-      linear-gradient(135deg, rgba(25, 64, 131, 0.03) 25%, transparent 25%),
-      linear-gradient(225deg, rgba(25, 64, 131, 0.03) 25%, transparent 25%),
-      linear-gradient(45deg, rgba(25, 64, 131, 0.03) 25%, transparent 25%),
-      linear-gradient(315deg, rgba(25, 64, 131, 0.03) 25%, transparent 25%),
-      linear-gradient(90deg, rgba(25, 64, 131, 0.08) 1px, transparent 1px),
-      linear-gradient(0deg, rgba(25, 64, 131, 0.08) 1px, transparent 1px);
+    background-color: #F7F5F1;
+    background-image:
+      linear-gradient(135deg, rgba(11, 36, 71, 0.03) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(11, 36, 71, 0.03) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(11, 36, 71, 0.03) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(11, 36, 71, 0.03) 25%, transparent 25%),
+      linear-gradient(90deg, rgba(11, 36, 71, 0.08) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(11, 36, 71, 0.08) 1px, transparent 1px);
     background-size: 80px 80px, 80px 80px, 80px 80px, 80px 80px, 40px 40px, 40px 40px;
     background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
   }
-  
+
   .bg-animated-lines {
     position: relative;
-    background-color: #ffffff;
+    background-color: #F7F5F1;
     overflow: hidden;
   }
-  
+
   .bg-animated-lines::before {
     content: '';
     position: absolute;
@@ -187,67 +190,67 @@
     left: 0;
     right: 0;
     height: 200px;
-    background: 
-      /* Building silhouettes with sharp edges */
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 20%,
-        rgba(161, 199, 182, 0.2) 20%,
-        rgba(161, 199, 182, 0.2) 100%
+    background:
+      /* Building silhouettes with updated accent colors */
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 20%,
+        rgba(196, 138, 90, 0.2) 20%,
+        rgba(196, 138, 90, 0.2) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 35%,
-        rgba(161, 199, 182, 0.18) 35%,
-        rgba(161, 199, 182, 0.18) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 35%,
+        rgba(196, 138, 90, 0.18) 35%,
+        rgba(196, 138, 90, 0.18) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 15%,
-        rgba(161, 199, 182, 0.22) 15%,
-        rgba(161, 199, 182, 0.22) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 15%,
+        rgba(196, 138, 90, 0.22) 15%,
+        rgba(196, 138, 90, 0.22) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 45%,
-        rgba(161, 199, 182, 0.25) 45%,
-        rgba(161, 199, 182, 0.25) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 45%,
+        rgba(196, 138, 90, 0.25) 45%,
+        rgba(196, 138, 90, 0.25) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 28%,
-        rgba(161, 199, 182, 0.19) 28%,
-        rgba(161, 199, 182, 0.19) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 28%,
+        rgba(196, 138, 90, 0.19) 28%,
+        rgba(196, 138, 90, 0.19) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 38%,
-        rgba(161, 199, 182, 0.21) 38%,
-        rgba(161, 199, 182, 0.21) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 38%,
+        rgba(196, 138, 90, 0.21) 38%,
+        rgba(196, 138, 90, 0.21) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 25%,
-        rgba(161, 199, 182, 0.17) 25%,
-        rgba(161, 199, 182, 0.17) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 25%,
+        rgba(196, 138, 90, 0.17) 25%,
+        rgba(196, 138, 90, 0.17) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 50%,
-        rgba(161, 199, 182, 0.23) 50%,
-        rgba(161, 199, 182, 0.23) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 50%,
+        rgba(196, 138, 90, 0.23) 50%,
+        rgba(196, 138, 90, 0.23) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 32%,
-        rgba(161, 199, 182, 0.2) 32%,
-        rgba(161, 199, 182, 0.2) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 32%,
+        rgba(196, 138, 90, 0.2) 32%,
+        rgba(196, 138, 90, 0.2) 100%
       ),
-      linear-gradient(to top, 
-        rgba(161, 199, 182, 0) 0%,
-        rgba(161, 199, 182, 0) 18%,
-        rgba(161, 199, 182, 0.16) 18%,
-        rgba(161, 199, 182, 0.16) 100%
+      linear-gradient(to top,
+        rgba(196, 138, 90, 0) 0%,
+        rgba(196, 138, 90, 0) 18%,
+        rgba(196, 138, 90, 0.16) 18%,
+        rgba(196, 138, 90, 0.16) 100%
       );
     background-size: 6% 100%, 8% 100%, 7% 100%, 9% 100%, 6% 100%, 8% 100%, 7% 100%, 10% 100%, 7% 100%, 6% 100%;
     background-position: 0% 100%, 7% 100%, 16% 100%, 24% 100%, 34% 100%, 41% 100%, 50% 100%, 58% 100%, 69% 100%, 77% 100%;
@@ -257,7 +260,7 @@
     opacity: 0.8;
     animation: skylinePulse 6s ease-in-out infinite;
   }
-  
+
   .bg-animated-lines::after {
     content: '';
     position: absolute;
@@ -265,21 +268,21 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, 
-      transparent 0%, 
-      rgba(161, 199, 182, 0.3) 20%, 
-      rgba(161, 199, 182, 0.3) 80%, 
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(196, 138, 90, 0.3) 20%,
+      rgba(196, 138, 90, 0.3) 80%,
       transparent 100%
     );
     pointer-events: none;
     z-index: 1;
   }
-  
+
   .bg-animated-lines > * {
     position: relative;
     z-index: 2;
   }
-  
+
   @keyframes skylinePulse {
     0%, 100% {
       opacity: 0.6;

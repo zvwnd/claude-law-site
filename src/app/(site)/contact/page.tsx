@@ -1,13 +1,13 @@
 import { Metadata } from "next";
+import { firmConfig } from "@/config";
 
 import { ContactHero } from "@/components/sections/contact-hero";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Testimonials } from "@/components/sections/testimonials";
 
 export const metadata: Metadata = {
-  title: "Contact | Law Office of Perham Makabi",
-  description:
-    "Connect with the Law Office of Perham Makabi for immigration consultations in Queens, Nassau County, and NYC. Call, email, or schedule your consultation today.",
+  title: `Contact | ${firmConfig.name}`,
+  description: `Connect with ${firmConfig.name} for immigration consultations. Call ${firmConfig.phoneFormatted}, email ${firmConfig.email}, or schedule your consultation today.`,
 };
 
 export default function ContactPage() {
@@ -19,4 +19,3 @@ export default function ContactPage() {
     </>
   );
 }
-

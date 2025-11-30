@@ -1,17 +1,17 @@
+// Import centralized theme configuration
+import { theme, palette } from "@/config";
+
 export const tokens = {
   colors: {
-    background: "#FFFFFF",
-    foreground: "#1B1B1B",
-    primary: "#113167",
-    primaryFg: "#FFFFFF",
-    accent: "#02807E",
-    accentFg: "#FFFFFF",
-    muted: "#F5F6F7",
-    border: "#E5E7EB",
+    background: palette.surface,
+    foreground: palette.textMain,
+    primary: palette.primary,
+    primaryFg: palette.textOnPrimary,
+    accent: palette.accent,
+    accentFg: palette.textOnAccent,
+    muted: palette.muted,
+    border: palette.border,
   },
-  typography: {
-    fontHeading: '"Merriweather", Georgia, serif',
-    fontBody: '"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif',
-  },
+  typography: theme.typography,
 };
 

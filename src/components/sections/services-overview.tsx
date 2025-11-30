@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { cn } from "@/lib/utils";
+import { palette } from "@/config";
 
 const serviceHighlights = [
   {
@@ -102,9 +103,10 @@ export function ServicesOverview() {
                           "group w-full text-left rounded-3xl border border-transparent px-8 py-6 transition-all duration-200",
                           "bg-white/80 backdrop-blur-sm shadow-[0_18px_40px_rgba(15,23,42,0.08)]",
                           isActive
-                            ? "border-[#1f3a68] bg-[#1f3a68] text-white shadow-[0_28px_65px_rgba(31,58,104,0.35)]"
+                            ? `border-[${palette.primary}] text-white shadow-[0_28px_65px_rgba(31,58,104,0.35)]`
                             : "hover:border-[#0f3c80]/25 hover:shadow-[0_24px_55px_rgba(15,23,42,0.12)]",
                         )}
+                        style={isActive ? { backgroundColor: palette.primary, borderColor: palette.primary } : {}}
                       >
                         <div className="relative flex items-center gap-4">
                           {!isActive && (
@@ -113,8 +115,9 @@ export function ServicesOverview() {
                           <div
                             className={cn(
                               "h-12 w-12 rounded-full flex items-center justify-center transition-colors relative z-[1]",
-                              isActive ? "bg-white text-[#1f3a68]" : "bg-[#0f3c80]/8 text-[#0f3c80]/70",
+                              isActive ? "bg-white" : "bg-[#0f3c80]/8 text-[#0f3c80]/70",
                             )}
+                            style={isActive ? { color: palette.primary } : {}}
                           >
                             <CheckCircle2 className="h-6 w-6" />
                           </div>

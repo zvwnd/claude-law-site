@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
+import { firmConfig, palette } from "@/config";
 
 export function AboutOverview() {
   return (
@@ -36,34 +37,13 @@ export function AboutOverview() {
             className="space-y-8 pr-6"
           >
             <h2 className="text-3xl sm:text-4xl lg:text-[2.9rem] font-heading font-bold text-foreground leading-tight text-balance">
-              A New York Immigration Law Firm with Heart and Vision
+              {firmConfig.about.title}
             </h2>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              Perham Makabi’s journey embodies the American Dream. Arriving in the United States at the age of six —
-              without knowing English or the culture — he grew up navigating the same challenges faced by many of his
-              clients today. Inspired by his own immigration story, Mr. Makabi became a dedicated immigration lawyer,
-              driven by the belief that every individual deserves the opportunity to build a secure and fulfilling life in America.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              Founded in 2011, the Law Office of Perham Makabi has since become a trusted name in immigration law across
-              Queens, Nassau County, and the greater New York City area. Our firm proudly represents individuals and families
-              in deportation defense, green card and visa applications, citizenship and naturalization, asylum, and business
-              immigration matters.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              At Makabi Law, our experienced immigration attorneys and paralegals provide personalized attention, compassion,
-              and skill in every case. We take the time to understand your full story, explain every option, and build a strong
-              strategy tailored to your goals. For detained clients, our team visits detention centers as often as necessary to
-              gather information and ensure your rights are fully protected. In court, we advocate relentlessly—presenting your
-              case clearly, confidently, and persuasively before the judge.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed">
-              In today’s complex and uncertain immigration landscape, Makabi Law is here to offer clarity, confidence, and hope.
-              Our mission is simple: to help you and your family achieve safety, stability, and the future you deserve in the United States.
-            </p>
-            <p className="text-lg text-foreground/80 leading-relaxed font-semibold">
-              We look forward to guiding you every step of the way.
-            </p>
+            {firmConfig.about.firmStory.map((paragraph, index) => (
+              <p key={index} className="text-lg text-foreground/80 leading-relaxed">
+                {paragraph}
+              </p>
+            ))}
           </motion.div>
 
           <motion.div

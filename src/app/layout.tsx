@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Merriweather, Inter } from "next/font/google";
 import "./globals.css";
+import { firmConfig } from "@/config";
 
 const merriweather = Merriweather({
   weight: ["300", "400", "700", "900"],
@@ -16,24 +17,24 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "The Law Office of Perham Makabi | Immigration Attorneys in Queens & Nassau County",
-    template: "%s | Makabi Law",
+    default: firmConfig.seo.defaultTitle,
+    template: firmConfig.seo.titleTemplate,
   },
-  description: "Experienced immigration attorneys in Queens, Nassau County, and NYC providing expert legal representation for deportation defense, citizenship, green cards, and business immigration.",
-  keywords: ["immigration lawyer", "Queens immigration attorney", "Nassau County immigration", "deportation defense", "citizenship lawyer", "green card attorney", "H-1B visa", "NYC immigration law"],
-  authors: [{ name: "The Law Office of Perham Makabi" }],
-  creator: "The Law Office of Perham Makabi",
-  publisher: "The Law Office of Perham Makabi",
+  description: firmConfig.seo.defaultDescription,
+  keywords: firmConfig.seo.keywords,
+  authors: [{ name: firmConfig.legalName }],
+  creator: firmConfig.legalName,
+  publisher: firmConfig.legalName,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "The Law Office of Perham Makabi | Immigration Attorneys",
-    description: "Expert immigration legal services in Queens, Nassau County, and NYC",
-    url: "https://www.makabilaw.com",
-    siteName: "Makabi Law",
+    title: firmConfig.seo.defaultTitle,
+    description: firmConfig.seo.defaultDescription,
+    url: firmConfig.seo.siteUrl,
+    siteName: firmConfig.seo.siteName,
     locale: "en_US",
     type: "website",
   },

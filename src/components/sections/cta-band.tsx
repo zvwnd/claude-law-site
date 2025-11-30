@@ -7,14 +7,14 @@ import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { HoverButton } from "@/components/ui/hover-button";
-
-const officeAddress = "80-15 Lefferts Blvd Suite 1R, Kew Gardens, NY 11415";
+import { firmConfig, palette } from "@/config";
 
 export function CtaBand() {
   return (
     <section
       id="contact-form"
-      className="relative overflow-hidden bg-[#027f7d] text-accent-foreground pt-20 pb-0 scroll-mt-[220px]"
+      className="relative overflow-hidden text-accent-foreground pt-20 pb-0 scroll-mt-[220px]"
+      style={{ backgroundColor: palette.accent }}
     >
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] z-0"
@@ -26,7 +26,11 @@ export function CtaBand() {
           backgroundRepeat: "no-repeat",
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#027f7d] via-[#027f7d] to-transparent opacity-70 pointer-events-none z-0" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-gradient-to-b to-transparent opacity-70 pointer-events-none z-0"
+        style={{ backgroundImage: `linear-gradient(to bottom, ${palette.accent}, ${palette.accent}, transparent)` }}
+        aria-hidden="true"
+      />
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pb-[160px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -77,7 +81,7 @@ export function CtaBand() {
                 <div className="relative overflow-hidden rounded-3xl border border-accent-foreground/25 bg-accent-foreground/15 shadow-[0_18px_45px_rgba(15,23,42,0.16)] pb-24">
                   <iframe
                     title="Office location map"
-                    src="https://www.google.com/maps?q=80-15+Lefferts+Blvd+Suite+1R,+Kew+Gardens,+NY+11415&output=embed"
+                    src={firmConfig.address.mapUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="block w-full h-[280px] sm:h-[340px] lg:h-[380px] border-0"
@@ -85,7 +89,7 @@ export function CtaBand() {
                   <div className="pointer-events-none absolute inset-x-5 bottom-3 rounded-2xl bg-accent-foreground px-6 py-3.5 text-accent shadow-xl backdrop-blur-sm">
                     <div className="absolute inset-0 border border-white/10 rounded-2xl" aria-hidden="true" />
                     <p className="text-sm uppercase tracking-[0.25em] text-accent/70">Visit Us</p>
-                    <p className="mt-1 text-base font-semibold leading-tight">{officeAddress}</p>
+                    <p className="mt-1 text-base font-semibold leading-tight">{firmConfig.address.full}</p>
                   </div>
                 </div>
 
@@ -95,13 +99,15 @@ export function CtaBand() {
                     We&apos;re here when you need us
                   </p>
                   <div className="grid grid-cols-1 gap-2 text-accent-foreground/90 text-base">
-                    <div className="flex items-center justify-between"><span>Monday</span><span>9 AM–5 PM</span></div>
-                    <div className="flex items-center justify-between"><span>Tuesday</span><span>9 AM–5 PM</span></div>
-                    <div className="flex items-center justify-between"><span>Wednesday</span><span>9 AM–5 PM</span></div>
-                    <div className="flex items-center justify-between"><span>Thursday</span><span>9 AM–5 PM</span></div>
-                    <div className="flex items-center justify-between"><span>Friday</span><span>9 AM–4:30 PM</span></div>
-                    <div className="flex items-center justify-between text-accent-foreground/70"><span>Saturday</span><span>Closed</span></div>
-                    <div className="flex items-center justify-between text-accent-foreground/70"><span>Sunday</span><span>Closed</span></div>
+                    {firmConfig.officeHours.map((dayHours) => (
+                      <div
+                        key={dayHours.day}
+                        className={`flex items-center justify-between ${!dayHours.isOpen ? 'text-accent-foreground/70' : ''}`}
+                      >
+                        <span>{dayHours.day}</span>
+                        <span>{dayHours.hours}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -146,7 +152,7 @@ export function CtaBand() {
                     </label>
                     <Input
                       type="tel"
-                      placeholder="(718) 261-6870"
+                      placeholder={firmConfig.phoneFormatted}
                       className="bg-white/85 border-accent-foreground/20 text-accent-foreground py-4 text-lg focus-visible:ring-primary/50"
                     />
                   </div>

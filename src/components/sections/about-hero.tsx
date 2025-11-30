@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 
 import { HoverButton } from "@/components/ui/hover-button";
+import { palette } from "@/config";
 
 export function AboutHero() {
   const router = useRouter();
@@ -28,8 +29,8 @@ export function AboutHero() {
               <div className="flex flex-col sm:flex-row gap-4" style={{ marginTop: "4rem" }}>
                 <HoverButton
                   onClick={() => router.push("/contact")}
-                  glowColor="#6ae8ff"
-                  backgroundColor="#1f3a68"
+                  glowColor={palette.accentLight}
+                  backgroundColor={palette.primary}
                   textColor="#ffffff"
                   hoverTextColor="#e0f2ff"
                   className="w-full sm:w-auto px-8 py-5 rounded-lg shadow-[0_16px_32px_rgba(31,58,104,0.35)] font-bold tracking-[0.08em]"
@@ -38,7 +39,7 @@ export function AboutHero() {
                 </HoverButton>
                 <HoverButton
                   onClick={() => router.push("/practice-areas")}
-                  glowColor="#bed4ff"
+                  glowColor={palette.accentLight}
                   backgroundColor="#ffffff"
                   textColor="#1f2937"
                   hoverTextColor="#0f172a"
